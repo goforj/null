@@ -12,6 +12,32 @@ Types in `null` will only be considered null on null input, and will JSON encode
 
 Types in `zero` are treated like zero values in Go: blank string input will produce a null `zero.String`, and null Strings will JSON encode to `""`. Zero values of these types will be considered null to SQL. If you need zero and null treated the same, use these.
 
+## Quick start
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"log"
+
+	"github.com/goforj/null/v6"
+)
+
+// main shows how nullable strings preserve a present empty value.
+func main() {
+	// A zero-value null.String is missing. StringFrom records even an empty value.
+	values := []null.String{{}, null.StringFrom("")}
+	encoded, err := json.Marshal(values)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(string(encoded))
+	// Output: [null,""]
+}
+```
+
 #### Interfaces
 
 - All types implement `sql.Scanner` and `driver.Valuer`, so you can use this library in place of `sql.NullXXX`.
